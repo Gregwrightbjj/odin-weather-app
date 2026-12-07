@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odin Webpack Starter</title>
+
+    <!-- ./ means "in the same folder as this HTML file."
+         Webpack follows the script tag to src/index.js.
+         type="module" lets that JavaScript use import. -->
+    <script type="module" src="./index.js"></script>
+  </head>
+
+  <body>
+    <main class="card">
+      <h1>Odin Webpack Starter</h1>
+
+      <!-- JavaScript will find this paragraph by its ID and change the text.
+           The original message lets us tell whether the script has run. -->
+      <p id="status" role="status">Waiting for JavaScript…</p>
+    </main>
+  </body>
+</html>

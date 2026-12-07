@@ -1,0 +1,21 @@
+body {
+  /* Remove the browser's default margin so the background fills the window. */
+  margin: 0;
+  background: #74a9ff;
+  color: #162444;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+
+.card {
+  /* Cap the card's width on large screens and leave room on smaller screens. */
+  width: min(32rem, calc(100% - 4rem));
+
+  /* The auto side margins center the card. Padding leaves room inside it. */
+  margin: 4rem auto;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #aabde0;
+  border-radius: 1rem;
+}
