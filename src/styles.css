@@ -1,21 +1,140 @@
 body {
-  /* Remove the browser's default margin so the background fills the window. */
+  /* Keep the page navy and use this accent for unrecognized weather. */
+  --weather-accent: #607e95;
+  min-height: 100vh;
   margin: 0;
-  background: #74a9ff;
-  color: #162444;
+  background: #273c58;
+  color: #182b3a;
   font:
     1rem/1.5 system-ui,
     sans-serif;
 }
 
-.card {
-  /* Cap the card's width on large screens and leave room on smaller screens. */
-  width: min(32rem, calc(100% - 4rem));
+/* JavaScript changes data-weather after each successful search.
+   These colors affect the forecast accent, leaving the page navy. */
+body[data-weather="clear"] {
+  --weather-accent: #d89a3a;
+}
 
-  /* The auto side margins center the card. Padding leaves room inside it. */
-  margin: 4rem auto;
-  padding: 1.5rem;
-  background: white;
-  border: 1px solid #aabde0;
+body[data-weather="rain"] {
+  --weather-accent: #6b8daf;
+}
+
+body[data-weather="snow"] {
+  --weather-accent: #a4c5d8;
+}
+
+body[data-weather="night"] {
+  --weather-accent: #273c58;
+}
+
+.card {
+  /* Keep the card centered and leave space around it on small screens. */
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2rem));
+  margin: 3rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  border: 1px solid #cbd9e5;
   border-radius: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+label,
+time {
+  font-weight: 650;
+}
+
+.search-row,
+.forecast-heading {
+  /* Let the controls wrap when there's too little space for one row. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-row {
+  margin-top: 0.35rem;
+}
+
+.forecast-heading {
+  justify-content: space-between;
+  /* Show the current weather color next to the location heading. */
+  padding-inline-start: 0.75rem;
+  border-inline-start: 0.25rem solid var(--weather-accent);
+}
+
+.forecast-heading h2 {
+  margin: 0;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #607e95;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+input {
+  /* Grow into the available room while leaving space for the button. */
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+button {
+  background: #174c67;
+  color: white;
+  cursor: pointer;
+}
+
+/* The Celsius button changes appearance when its setting is on. */
+button[aria-pressed="true"] {
+  background: #e6f3f9;
+  color: #174c67;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.temperature {
+  margin: 0.5rem 0 0;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-weight: 700;
+}
+
+.forecast-days {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.forecast-days li {
+  padding: 0.75rem;
+  background: #f2f6f9;
+  border-radius: 0.5rem;
+}
+
+.forecast-days p {
+  margin: 0.25rem 0 0;
+}
+
+.credit {
+  margin-bottom: 0;
+  font-size: 0.875rem;
 }

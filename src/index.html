@@ -1,40 +1,63 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather App</title>
 
-<head>
-  <meta charset="utf-8" />
+    <!-- Webpack follows this tag to index.js, which imports styles.css. -->
+    <script type="module" src="./index.js"></script>
+  </head>
 
-  <!-- Let the layout fit the screen on phones and desktops. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Weather App</title>
+  <body>
+    <main class="card">
+      <h1>Weather App</h1>
 
-  <!-- Webpack follows this script to index.js, which imports our CSS. -->
-  <script type="module" src="./index.js"></script>
-</head>
+      <!-- Clicking Search or pressing Enter in the input submits this form. -->
+      <form id="weather-search">
+        <label for="location">City or ZIP code</label>
+        <div class="search-row">
+          <input
+            id="location"
+            name="location"
+            type="search"
+            placeholder="Boston, MA"
+            required
+          />
+          <button type="submit">Search</button>
+        </div>
+      </form>
 
-<body>
-  <main class="card">
-    <h1>Weather App</h1>
+      <!-- role="status" lets assistive technology announce changes here. -->
+      <p id="status" role="status">Enter a location to look up its forecast.</p>
 
-    <!-- The form fires one submit event whether you click Search or press
-           Enter inside the input. index.js listens for that event. -->
-    <form id="weather-search">
-      <!-- for="location" connects the label to the input's matching ID. -->
-      <label for="location">City or ZIP code</label>
-      <input id="location" name="location" type="search" placeholder="Boston, MA" required />
-      <button type="submit">Search</button>
-    </form>
+      <!-- JavaScript removes hidden when it has a forecast to display. -->
+      <section id="forecast" aria-labelledby="forecast-location" hidden>
+        <header class="forecast-heading">
+          <h2 id="forecast-location"></h2>
 
-    <!-- The script updates this text. role="status" helps screen readers
-           announce the change without moving focus away from the search. -->
-    <p id="status" role="status">Enter a location to look up its forecast.</p>
+          <!-- The button keeps its label. aria-pressed tells the user
+               whether Celsius is currently turned on. -->
+          <button id="unit-toggle" type="button" aria-pressed="false">
+            Celsius (°C)
+          </button>
+        </header>
 
-    <!-- Keep the weather provider's credit visible on the page. -->
-    <p>
-      Weather data provided by
-      <a href="https://www.visualcrossing.com/">Visual Crossing Weather</a>.
-    </p>
-  </main>
-</body>
+        <p id="current-temperature" class="temperature"></p>
+        <p id="current-conditions"></p>
 
+        <h3>Daily forecast</h3>
+
+        <!-- JavaScript adds one list item per day. -->
+        <ul id="forecast-days" class="forecast-days"></ul>
+        <p id="no-days" hidden>Daily forecasts are unavailable.</p>
+
+        <!-- Keep the provider's credit next to the data it supplies. -->
+        <p class="credit">
+          Weather data provided by
+          <a href="https://www.visualcrossing.com/">Visual Crossing Weather</a>.
+        </p>
+      </section>
+    </main>
+  </body>
 </html>
