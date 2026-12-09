@@ -30,8 +30,17 @@ export default (_environment, { mode = "development" }) => ({
     // Make errors easier to trace back to the original files during development.
     devtool: mode === "development" ? "eval-source-map" : false,
 
+    // Polling checks for saved edits every second, even if WSL misses
+    // a file-change notification from a project on the Windows drive.
+    // Skip installed packages to keep these checks focused on project files.
+    watchOptions: {
+        poll: mode === "development" ? 1000 : false,
+        ignored: /node_modules/,
+    },
+
     devServer: {
-        // Refresh the local page when you save changes to the HTML file.
+        // The dev server uses the polling interval above to watch the HTML
+        // and reload the page when the markup changes.
         watchFiles: ["./src/index.html"],
     },
 });
