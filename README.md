@@ -32,10 +32,11 @@ The app sends the location to the Visual Crossing Timeline Weather API. The firs
 From the folder containing `package.json`, run:
 
 ```bash
-# Install the development tools recorded in package-lock.json.
+# Install the tools recorded in package-lock.json. Expect node_modules/.
 npm ci
 
-# Start the development preview and leave this terminal open.
+# Start the preview and open the printed URL. Expect the navy Weather App
+# page with a search box. Leave this terminal running.
 npm run dev
 ```
 
@@ -53,10 +54,11 @@ If the terminal recompiles but Chrome shows an overlay with `chrome-extension://
 # Check JavaScript with ESLint.
 npm run lint
 
-# Check formatting with Prettier.
+# Check formatting with Prettier. Expect all matched files to pass.
 npm run format:check
 
-# Build the publishable site and confirm its homepage exists.
+# Build the publishable site. Expect a successful compile and a listing
+# for dist/index.html.
 npm run build && ls -l -- dist/index.html
 ```
 
