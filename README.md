@@ -4,6 +4,10 @@ A browser weather app built for [The Odin Project’s JavaScript course](https:/
 
 **Live demo** [Open Weather App](https://gregwrightbjj.github.io/odin-weather-app/)
 
+## Visual walkthrough
+
+Run one search and change units. The city stays the same while the temperature display changes. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-weather-app.md)
+
 ## Try it
 
 1. Enter a location such as `Seattle, WA` or `20772`.
