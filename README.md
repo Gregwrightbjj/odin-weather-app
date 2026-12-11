@@ -6,6 +6,10 @@ A browser weather app built for [The Odin Project’s JavaScript course](https:/
 
 ## Visual walkthrough
 
+![Sample Portland forecast showing 68 degrees Fahrenheit and three forecast days](docs/screenshots/weather-app-sample-browser.png)
+
+**How to read it.** The current temperature is above the daily cards. The screenshot uses sample data so you can see what a successful search looks like.
+
 Run one search and change units. The city stays the same while the temperature display changes. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-weather-app.md)
 
 ## Try it
