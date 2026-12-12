@@ -1,4 +1,4 @@
-# Weather App
+# Project 12 · Weather App
 
 A browser weather app built for [The Odin Project’s JavaScript course](https://www.theodinproject.com/lessons/node-path-javascript-weather-app). Enter a city or ZIP code to see the current temperature, current conditions, and up to three days of forecasts.
 
@@ -36,6 +36,8 @@ The app sends the location to the Visual Crossing Timeline Weather API. The firs
 | `webpack.config.js` | Connects the source files, watches for saved edits, and builds the site into `dist/`. |
 
 ## Run locally
+
+This project was created from the [Odin Webpack Starter](https://github.com/Gregwrightbjj/odin-webpack-starter). The starter supplied the local preview and production build this browser app uses, along with ESLint and Prettier. Clone the existing Weather App repo when you want to run this project.
 
 From the folder containing `package.json`, run:
 
