@@ -22,6 +22,8 @@ Run one search and change units. The city stays the same while the temperature d
 The page uses a dark navy background. The accent beside the location changes based on the current weather. If a new search fails, the last successful forecast stays visible while an error message explains what happened.
 
 
+**What you just did.** You used one search to load a forecast. When you switch to Celsius, JavaScript converts the temperatures it already has. The forecast stays on the same place because the switch can use the data already on the page.
+
 ## How it works
 
 The app sends the location to the Visual Crossing Timeline Weather API. The first `await` waits for the HTTP reply so the app can check whether it succeeded. The second `await` reads the JSON body and turns it into a JavaScript object.
@@ -57,6 +59,16 @@ Open the local address Webpack prints. **Weather App** should appear on a white 
 Webpack checks for file changes every second during development. This helps WSL notice saves on the Windows drive under `/mnt/c`. After editing `webpack.config.js`, stop the running preview with **Ctrl+C** and start it again so it reads the updated config.
 
 If the terminal recompiles but Chrome shows an overlay with `chrome-extension://` in the error, a browser extension may be involved. Open the same localhost URL in Incognito with the extension off. Poper Blocker caused this error during development and the Incognito preview worked better.
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| You see **Enter a city or ZIP code first.** | The app needs a location before it can make a request. | Enter `20772` and confirm the status changes to a lookup message. |
+| The preview opens but a search gives an HTTP error. | The page ran and the weather service returned an error response. | Read the status code in the message. Try the known Boston example from the guide to see whether the problem also happens with a known location. |
+| npm says `Missing script: "dev"` before the preview opens. | npm stopped while looking up the shortcut. The weather API has not been called. | Check the project folder and its saved scripts. [Webpack starter troubleshooting](https://github.com/Gregwrightbjj/odin-webpack-starter#troubleshooting) |
+
+**How to read it.** Watch the status message after one search. It tells you whether the app accepted the input, is waiting for the API, or has an HTTP error.
 
 ## Check and build
 
