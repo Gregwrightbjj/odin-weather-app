@@ -1,6 +1,6 @@
 # Project 12 · Weather App
 
-A browser weather app built for [The Odin Project’s JavaScript course](https://www.theodinproject.com/lessons/node-path-javascript-weather-app). Enter a city or ZIP code to see the current temperature, current conditions, and up to three days of forecasts.
+A browser weather app built for [The Odin Project’s JavaScript course](https://www.theodinproject.com/lessons/node-path-javascript-weather-app). Enter a city or ZIP code. JavaScript asks Visual Crossing for the weather and displays the current conditions and up to three daily forecasts. The project practices turning a service’s reply into information someone can read and switching temperature units using the same saved reply.
 
 **Live demo** [Open Weather App](https://gregwrightbjj.github.io/odin-weather-app/)
 
