@@ -24,6 +24,8 @@ The page uses a dark navy background. The accent beside the location changes bas
 
 **What you just did.** You used one search to load a forecast. When you switch to Celsius, JavaScript converts the temperatures it already has. The forecast stays on the same place because the switch can use the data already on the page.
 
+**Follow the gap between asking and getting an answer.** When you submit a location, JavaScript can show the loading message immediately. Then it waits for the API reply, picks out the fields the page needs, and draws the forecast. A quick connection can hide how briefly the message appeared. In Chrome, open **DevTools → Network**, choose a slower setting in the throttling menu, and try a search. Watch for the loading message first and the forecast or error second. Restore **No throttling** when finished. Odin’s optional icons introduce a separate build idea. A dynamic import lets Webpack see which icon files may be needed, so they can be included in the build.
+
 ## How it works
 
 The app sends the location to the Visual Crossing Timeline Weather API. The first `await` waits for the HTTP reply so the app can check whether it succeeded. The second `await` reads the JSON body and turns it into a JavaScript object.
@@ -52,6 +54,8 @@ npm ci
 npm run dev
 ```
 
+**What these commands do.** npm installs the versions recorded in the lockfile into node_modules. Webpack starts the local development preview.
+
 Open the local address Webpack prints. **Weather App** should appear on a white card against a navy background. Weather data is requested when you search.
 
 ### Troubleshoot the preview
@@ -59,6 +63,8 @@ Open the local address Webpack prints. **Weather App** should appear on a white 
 Webpack checks for file changes every second during development. This helps WSL notice saves on the Windows drive under `/mnt/c`. After editing `webpack.config.js`, stop the running preview with **Ctrl+C** and start it again so it reads the updated config.
 
 If the terminal recompiles but Chrome shows an overlay with `chrome-extension://` in the error, a browser extension may be involved. Open the same localhost URL in Incognito with the extension off. Poper Blocker caused this error during development and the Incognito preview worked better.
+
+**Follow one example.** Use `68°F` as a sample to follow the unit switch. After a successful search, JavaScript has the original Fahrenheit value saved. Pressing Celsius subtracts `32`, then multiplies by `5/9`, so `68°F` becomes `20°C`. Only the way the temperature is displayed changes. The app can do that with the forecast it already has.
 
 ## If you get stuck
 
@@ -83,6 +89,8 @@ npm run format:check
 # for dist/index.html.
 npm run build && ls -l -- dist/index.html
 ```
+
+**What these commands do.** Webpack builds the browser-ready files in dist and the file listing checks that dist/index.html exists. ESLint checks the JavaScript and reports the file and line for any rule violations. Prettier checks the formatting and lists files that need changes.
 
 The dev server can serve an in-memory build. The production build writes actual HTML, JavaScript, and CSS files into `dist/`.
 
