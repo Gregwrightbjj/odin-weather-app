@@ -95,3 +95,7 @@ npm run build && ls -l -- dist/index.html
 The dev server can serve an in-memory build. The production build writes actual HTML, JavaScript, and CSS files into `dist/`.
 
 Weather data provided by [Visual Crossing Weather](https://www.visualcrossing.com/).
+
+## What you just did
+
+You turned a city or ZIP code into a forecast by keeping the few fields the page needs from the weather reply. Switching `68°F` to `20°C` uses the saved temperature and redraws the page. The Network panel lets you see the difference between fetching a forecast and changing how it’s displayed.
